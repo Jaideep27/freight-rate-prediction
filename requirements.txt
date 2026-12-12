@@ -1,0 +1,15 @@
+# Needed by predict.py (the final model)
+numpy>=1.26,<3
+pandas>=2.0,<3
+scikit-learn>=1.3,<2
+lightgbm>=4.0,<5
+xgboost>=2.0,<4
+catboost>=1.2,<2
+statsmodels>=0.14,<1
+
+# Needed by the experiments in validation/ and the report in reporting/
+matplotlib>=3.8,<4
+scipy>=1.11,<2        # weight_tuning.py (non-negative least squares)
+torch>=2.2,<3         # weight_tuning.py (gradient-descent blend weights)
+prophet>=1.1,<2       # compare_models.py, benchmark_scenarios.py (Prophet trend)
+fpdf2>=2.7,<3         # reporting/make_report.py (the PDF)

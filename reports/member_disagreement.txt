@@ -1,0 +1,16 @@
+training rows 48000 kept after cleaning 47326 dropped 674
+two_stage:lgbm:sarimax trend params: {'intercept': -0.018, 'market_effect': 0.1165, 'monthly_trend': 0.0063}
+two_stage:catboost:sarimax trend params: {'intercept': -0.018, 'market_effect': 0.1165, 'monthly_trend': 0.0063}
+two_stage:xgb:sarimax trend params: {'intercept': -0.018, 'market_effect': 0.1165, 'monthly_trend': 0.0063}
+
+Mean predicted price relative to the blend (%), Nov / Dec validation loads, and the December lane mean ($):
+  two_stage:lgbm:sarimax     Nov +0.35  Dec +0.50   lane Dec mean $ 842.07   median |diff vs blend| per load 0.71%
+  two_stage:catboost:sarimax Nov +0.59  Dec +0.77   lane Dec mean $ 831.47   median |diff vs blend| per load 0.74%
+  two_stage:xgb:sarimax      Nov +0.27  Dec +0.46   lane Dec mean $ 839.92   median |diff vs blend| per load 0.64%
+  plain:rf                   Nov -1.21  Dec -1.73   lane Dec mean $ 824.14   median |diff vs blend| per load 1.54%
+  BLEND (final)              lane Dec mean $ 834.40
+Lane Dec day-1 vs day-31 by member:
+  two_stage:lgbm:sarimax     830.61 -> 853.29  (change +22.68)
+  two_stage:catboost:sarimax 820.49 -> 842.69  (change +22.20)
+  two_stage:xgb:sarimax      827.98 -> 851.33  (change +23.35)
+  plain:rf                   823.10 -> 826.02  (change +2.92)

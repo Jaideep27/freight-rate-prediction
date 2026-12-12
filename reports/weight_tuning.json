@@ -1,0 +1,1111 @@
+{
+  "models": [
+    "lgbm+sarimax",
+    "catboost+ols",
+    "xgb+ols",
+    "rf"
+  ],
+  "scenarios": {
+    "A frozen: train months 1-5, tune months 6-8, test Sep-Oct": [
+      {
+        "scenario": "A frozen: train months 1-5, tune months 6-8, test Sep-Oct",
+        "method": "equal4",
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "tuning_mdape": 1.8653425561139252,
+        "tuning_rmse_log": 0.030819761177784406,
+        "test_mdape": 2.1247968534642934,
+        "test_rmse_log": 0.030347439849973193,
+        "test_mape_normal": 2.4418648553187197
+      },
+      {
+        "scenario": "A frozen: train months 1-5, tune months 6-8, test Sep-Oct",
+        "method": "blend3_no_rf",
+        "weights": [
+          0.333,
+          0.333,
+          0.333,
+          0.0
+        ],
+        "tuning_mdape": 2.003453073808606,
+        "tuning_rmse_log": 0.03125095924510073,
+        "test_mdape": 2.732100169107098,
+        "test_rmse_log": 0.034045096680592614,
+        "test_mape_normal": 2.901338602809812
+      },
+      {
+        "scenario": "A frozen: train months 1-5, tune months 6-8, test Sep-Oct",
+        "method": "only_lgbm+sarimax",
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 1.928858771709363,
+        "tuning_rmse_log": 0.031891132114137986,
+        "test_mdape": 1.922395290569,
+        "test_rmse_log": 0.028047588006275673,
+        "test_mape_normal": 2.232081523428776
+      },
+      {
+        "scenario": "A frozen: train months 1-5, tune months 6-8, test Sep-Oct",
+        "method": "only_catboost+ols",
+        "weights": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 2.1850600070549353,
+        "tuning_rmse_log": 0.03249704756903813,
+        "test_mdape": 3.28754501922165,
+        "test_rmse_log": 0.03924831083209596,
+        "test_mape_normal": 3.4192215282073866
+      },
+      {
+        "scenario": "A frozen: train months 1-5, tune months 6-8, test Sep-Oct",
+        "method": "only_xgb+ols",
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "tuning_mdape": 2.2683015194276375,
+        "tuning_rmse_log": 0.037580059175064184,
+        "test_mdape": 3.3293403227526484,
+        "test_rmse_log": 0.039987725405590584,
+        "test_mape_normal": 3.4633713360947014
+      },
+      {
+        "scenario": "A frozen: train months 1-5, tune months 6-8, test Sep-Oct",
+        "method": "only_rf",
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "tuning_mdape": 2.2691422380322317,
+        "tuning_rmse_log": 0.04943216166998137,
+        "test_mdape": 1.771185754675526,
+        "test_rmse_log": 0.04273358662453738,
+        "test_mape_normal": 2.846033905090522
+      },
+      {
+        "scenario": "A frozen: train months 1-5, tune months 6-8, test Sep-Oct",
+        "method": "grid",
+        "weights": [
+          0.45,
+          0.2,
+          0.0,
+          0.35
+        ],
+        "tuning_mdape": 1.7851579198496883,
+        "tuning_rmse_log": 0.03156810352304099,
+        "test_mdape": 1.6687229740018767,
+        "test_rmse_log": 0.02813128551313665,
+        "test_mape_normal": 2.128604326094764
+      },
+      {
+        "scenario": "A frozen: train months 1-5, tune months 6-8, test Sep-Oct",
+        "method": "random",
+        "weights": [
+          0.422,
+          0.167,
+          0.034,
+          0.376
+        ],
+        "tuning_mdape": 1.7822795734196069,
+        "tuning_rmse_log": 0.03208021351948405,
+        "test_mdape": 1.6423049204718647,
+        "test_rmse_log": 0.028379078669528775,
+        "test_mape_normal": 2.1299428305835604
+      },
+      {
+        "scenario": "A frozen: train months 1-5, tune months 6-8, test Sep-Oct",
+        "method": "gradient",
+        "weights": [
+          0.513,
+          0.361,
+          0.001,
+          0.125
+        ],
+        "tuning_mdape": 1.8514944751390536,
+        "tuning_rmse_log": 0.02941347267923442,
+        "test_mdape": 2.13406380570272,
+        "test_rmse_log": 0.02924572398770221,
+        "test_mape_normal": 2.380439149097728
+      },
+      {
+        "scenario": "A frozen: train months 1-5, tune months 6-8, test Sep-Oct",
+        "method": "nnls",
+        "weights": [
+          0.32,
+          0.643,
+          0.0,
+          0.037
+        ],
+        "tuning_mdape": 1.958199202511993,
+        "tuning_rmse_log": 0.0298936455312274,
+        "test_mdape": 2.6516266061576843,
+        "test_rmse_log": 0.0333892882233389,
+        "test_mape_normal": 2.82798073186181
+      },
+      {
+        "scenario": "A frozen: train months 1-5, tune months 6-8, test Sep-Oct",
+        "method": "grid_on_train_rows (WRONG)",
+        "weights": [
+          0.0,
+          0.0,
+          0.05,
+          0.95
+        ],
+        "tuning_mdape": 2.202948804546331,
+        "tuning_rmse_log": 0.047664164714873516,
+        "test_mdape": 1.6959152204455616,
+        "test_rmse_log": 0.04111234493943755,
+        "test_mape_normal": 2.725957373351802
+      }
+    ],
+    "A frozen: train months 1-6, tune months 7-8, test Sep-Oct": [
+      {
+        "scenario": "A frozen: train months 1-6, tune months 7-8, test Sep-Oct",
+        "method": "equal4",
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "tuning_mdape": 3.0752340197654973,
+        "tuning_rmse_log": 0.04137808860059083,
+        "test_mdape": 4.293919338638914,
+        "test_rmse_log": 0.046209088680455784,
+        "test_mape_normal": 4.31472437453438
+      },
+      {
+        "scenario": "A frozen: train months 1-6, tune months 7-8, test Sep-Oct",
+        "method": "blend3_no_rf",
+        "weights": [
+          0.333,
+          0.333,
+          0.333,
+          0.0
+        ],
+        "tuning_mdape": 3.940282856838473,
+        "tuning_rmse_log": 0.04768519275374719,
+        "test_mdape": 5.717350951178019,
+        "test_rmse_log": 0.058818873584557785,
+        "test_mape_normal": 5.6996096325824555
+      },
+      {
+        "scenario": "A frozen: train months 1-6, tune months 7-8, test Sep-Oct",
+        "method": "only_lgbm+sarimax",
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 3.512778235044393,
+        "tuning_rmse_log": 0.044685873480673224,
+        "test_mdape": 4.7144019143524005,
+        "test_rmse_log": 0.05037976339759413,
+        "test_mape_normal": 4.703208389027748
+      },
+      {
+        "scenario": "A frozen: train months 1-6, tune months 7-8, test Sep-Oct",
+        "method": "only_catboost+ols",
+        "weights": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 4.289792160634129,
+        "tuning_rmse_log": 0.05019726316008038,
+        "test_mdape": 6.184272079671327,
+        "test_rmse_log": 0.06372672814222446,
+        "test_mape_normal": 6.212174787669708
+      },
+      {
+        "scenario": "A frozen: train months 1-6, tune months 7-8, test Sep-Oct",
+        "method": "only_xgb+ols",
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "tuning_mdape": 4.225118533544617,
+        "tuning_rmse_log": 0.05288611578884197,
+        "test_mdape": 6.271122629607888,
+        "test_rmse_log": 0.06400528937800914,
+        "test_mape_normal": 6.2279850168924575
+      },
+      {
+        "scenario": "A frozen: train months 1-6, tune months 7-8, test Sep-Oct",
+        "method": "only_rf",
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "tuning_mdape": 2.0903875576858697,
+        "tuning_rmse_log": 0.0381863408365944,
+        "test_mdape": 1.5152446427469328,
+        "test_rmse_log": 0.02602104515831446,
+        "test_mape_normal": 1.9310635200060362
+      },
+      {
+        "scenario": "A frozen: train months 1-6, tune months 7-8, test Sep-Oct",
+        "method": "grid",
+        "weights": [
+          0.2,
+          0.0,
+          0.0,
+          0.8
+        ],
+        "tuning_mdape": 2.0170875407474442,
+        "tuning_rmse_log": 0.035868786222249725,
+        "test_mdape": 1.5843499782309078,
+        "test_rmse_log": 0.025208479082349237,
+        "test_mape_normal": 1.9373879235649483
+      },
+      {
+        "scenario": "A frozen: train months 1-6, tune months 7-8, test Sep-Oct",
+        "method": "random",
+        "weights": [
+          0.155,
+          0.017,
+          0.033,
+          0.795
+        ],
+        "tuning_mdape": 2.029192934999789,
+        "tuning_rmse_log": 0.03594925114571572,
+        "test_mdape": 1.6186917851711442,
+        "test_rmse_log": 0.025515650477693073,
+        "test_mape_normal": 1.970581732455356
+      },
+      {
+        "scenario": "A frozen: train months 1-6, tune months 7-8, test Sep-Oct",
+        "method": "gradient",
+        "weights": [
+          0.279,
+          0.006,
+          0.003,
+          0.713
+        ],
+        "tuning_mdape": 2.0467669451864188,
+        "tuning_rmse_log": 0.03546621959720666,
+        "test_mdape": 1.7288833968940542,
+        "test_rmse_log": 0.026234843090304227,
+        "test_mape_normal": 2.0662166477301147
+      },
+      {
+        "scenario": "A frozen: train months 1-6, tune months 7-8, test Sep-Oct",
+        "method": "nnls",
+        "weights": [
+          0.35,
+          0.557,
+          0.0,
+          0.093
+        ],
+        "tuning_mdape": 3.599235158498511,
+        "tuning_rmse_log": 0.044413360860260875,
+        "test_mdape": 5.097503299841766,
+        "test_rmse_log": 0.05343401275794478,
+        "test_mape_normal": 5.108937474229945
+      },
+      {
+        "scenario": "A frozen: train months 1-6, tune months 7-8, test Sep-Oct",
+        "method": "grid_on_train_rows (WRONG)",
+        "weights": [
+          0.0,
+          0.0,
+          0.05,
+          0.95
+        ],
+        "tuning_mdape": 2.066253353250538,
+        "tuning_rmse_log": 0.0375856761686709,
+        "test_mdape": 1.4901905532326731,
+        "test_rmse_log": 0.025509333089068293,
+        "test_mape_normal": 1.9104217799979495
+      }
+    ],
+    "A frozen: train months 1-7, tune months 8-8, test Sep-Oct": [
+      {
+        "scenario": "A frozen: train months 1-7, tune months 8-8, test Sep-Oct",
+        "method": "equal4",
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "tuning_mdape": 2.1650453067583144,
+        "tuning_rmse_log": 0.03281822119040575,
+        "test_mdape": 1.276063424975239,
+        "test_rmse_log": 0.019999351325419842,
+        "test_mape_normal": 1.5369388196136886
+      },
+      {
+        "scenario": "A frozen: train months 1-7, tune months 8-8, test Sep-Oct",
+        "method": "blend3_no_rf",
+        "weights": [
+          0.333,
+          0.333,
+          0.333,
+          0.0
+        ],
+        "tuning_mdape": 2.140449824387586,
+        "tuning_rmse_log": 0.032341015675691594,
+        "test_mdape": 1.4230462283323886,
+        "test_rmse_log": 0.022010729968385066,
+        "test_mape_normal": 1.7029714492654018
+      },
+      {
+        "scenario": "A frozen: train months 1-7, tune months 8-8, test Sep-Oct",
+        "method": "only_lgbm+sarimax",
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 2.5877787399700187,
+        "tuning_rmse_log": 0.038526091109614594,
+        "test_mdape": 1.8202934497491114,
+        "test_rmse_log": 0.026246321494468164,
+        "test_mape_normal": 2.100464460338768
+      },
+      {
+        "scenario": "A frozen: train months 1-7, tune months 8-8, test Sep-Oct",
+        "method": "only_catboost+ols",
+        "weights": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 2.0125467288881116,
+        "tuning_rmse_log": 0.029334239073191187,
+        "test_mdape": 1.418750070822485,
+        "test_rmse_log": 0.022096169298168943,
+        "test_mape_normal": 1.6945811909224222
+      },
+      {
+        "scenario": "A frozen: train months 1-7, tune months 8-8, test Sep-Oct",
+        "method": "only_xgb+ols",
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "tuning_mdape": 2.1162251009137942,
+        "tuning_rmse_log": 0.03933981196269737,
+        "test_mdape": 1.4115877329254005,
+        "test_rmse_log": 0.02293923138041436,
+        "test_mape_normal": 1.7238205877416086
+      },
+      {
+        "scenario": "A frozen: train months 1-7, tune months 8-8, test Sep-Oct",
+        "method": "only_rf",
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "tuning_mdape": 2.887782046978458,
+        "tuning_rmse_log": 0.04441306502297242,
+        "test_mdape": 1.428528244611197,
+        "test_rmse_log": 0.023761562296077916,
+        "test_mape_normal": 1.7838036374232937
+      },
+      {
+        "scenario": "A frozen: train months 1-7, tune months 8-8, test Sep-Oct",
+        "method": "grid",
+        "weights": [
+          0.0,
+          0.85,
+          0.15,
+          0.0
+        ],
+        "tuning_mdape": 1.9566313886511855,
+        "tuning_rmse_log": 0.028706044523627936,
+        "test_mdape": 1.3913238344331278,
+        "test_rmse_log": 0.021716409805979636,
+        "test_mape_normal": 1.663264508729704
+      },
+      {
+        "scenario": "A frozen: train months 1-7, tune months 8-8, test Sep-Oct",
+        "method": "random",
+        "weights": [
+          0.018,
+          0.75,
+          0.215,
+          0.017
+        ],
+        "tuning_mdape": 1.9633771072069957,
+        "tuning_rmse_log": 0.028792805688272857,
+        "test_mdape": 1.3746304013230788,
+        "test_rmse_log": 0.021423139300163693,
+        "test_mape_normal": 1.6403517136887185
+      },
+      {
+        "scenario": "A frozen: train months 1-7, tune months 8-8, test Sep-Oct",
+        "method": "gradient",
+        "weights": [
+          0.001,
+          0.792,
+          0.205,
+          0.002
+        ],
+        "tuning_mdape": 1.9614236070027702,
+        "tuning_rmse_log": 0.028682414683162193,
+        "test_mdape": 1.386661791721969,
+        "test_rmse_log": 0.021597284033382694,
+        "test_mape_normal": 1.6532489180897503
+      },
+      {
+        "scenario": "A frozen: train months 1-7, tune months 8-8, test Sep-Oct",
+        "method": "nnls",
+        "weights": [
+          0.063,
+          0.807,
+          0.129,
+          0.0
+        ],
+        "tuning_mdape": 1.9734670870168396,
+        "tuning_rmse_log": 0.028912202601395907,
+        "test_mdape": 1.3923263331123734,
+        "test_rmse_log": 0.021658255257755284,
+        "test_mape_normal": 1.6613574667610238
+      },
+      {
+        "scenario": "A frozen: train months 1-7, tune months 8-8, test Sep-Oct",
+        "method": "grid_on_train_rows (WRONG)",
+        "weights": [
+          0.0,
+          0.0,
+          0.05,
+          0.95
+        ],
+        "tuning_mdape": 2.798697824692824,
+        "tuning_rmse_log": 0.043357348304342146,
+        "test_mdape": 1.3944600845385429,
+        "test_rmse_log": 0.023159327999571988,
+        "test_mape_normal": 1.7398830295015746
+      }
+    ],
+    "WA tune May-Jul, test Aug-Oct": [
+      {
+        "scenario": "WA tune May-Jul, test Aug-Oct",
+        "method": "equal4",
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "tuning_mdape": 1.8721817513953258,
+        "tuning_rmse_log": 0.03565427639940994,
+        "test_mdape": 1.7525244811132392,
+        "test_rmse_log": 0.03023938910856648,
+        "test_mape_normal": 2.2811026397773224
+      },
+      {
+        "scenario": "WA tune May-Jul, test Aug-Oct",
+        "method": "blend3_no_rf",
+        "weights": [
+          0.333,
+          0.333,
+          0.333,
+          0.0
+        ],
+        "tuning_mdape": 1.9638572206546112,
+        "tuning_rmse_log": 0.0341006497496151,
+        "test_mdape": 1.8528809702223814,
+        "test_rmse_log": 0.03261232152917701,
+        "test_mape_normal": 2.459316350325608
+      },
+      {
+        "scenario": "WA tune May-Jul, test Aug-Oct",
+        "method": "only_lgbm+sarimax",
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 2.0414643957704275,
+        "tuning_rmse_log": 0.03559905350751093,
+        "test_mdape": 1.9773823058395317,
+        "test_rmse_log": 0.033149711443393785,
+        "test_mape_normal": 2.53343736834327
+      },
+      {
+        "scenario": "WA tune May-Jul, test Aug-Oct",
+        "method": "only_catboost+ols",
+        "weights": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 2.035043324263976,
+        "tuning_rmse_log": 0.03565006322882005,
+        "test_mdape": 1.9849202334665998,
+        "test_rmse_log": 0.033907106668721064,
+        "test_mape_normal": 2.5962963862986426
+      },
+      {
+        "scenario": "WA tune May-Jul, test Aug-Oct",
+        "method": "only_xgb+ols",
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "tuning_mdape": 2.135849177457895,
+        "tuning_rmse_log": 0.039278561968705265,
+        "test_mdape": 1.9636758751341055,
+        "test_rmse_log": 0.03706255324257406,
+        "test_mape_normal": 2.6853851990418462
+      },
+      {
+        "scenario": "WA tune May-Jul, test Aug-Oct",
+        "method": "only_rf",
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "tuning_mdape": 2.417804300037652,
+        "tuning_rmse_log": 0.061990648797496675,
+        "test_mdape": 2.022301084560819,
+        "test_rmse_log": 0.03461584352032971,
+        "test_mape_normal": 2.5946504876012213
+      },
+      {
+        "scenario": "WA tune May-Jul, test Aug-Oct",
+        "method": "grid",
+        "weights": [
+          0.35,
+          0.15,
+          0.1,
+          0.4
+        ],
+        "tuning_mdape": 1.8391319249111056,
+        "tuning_rmse_log": 0.03868532988764146,
+        "test_mdape": 1.6983809225434543,
+        "test_rmse_log": 0.029362396742152023,
+        "test_mape_normal": 2.2053253516181845
+      },
+      {
+        "scenario": "WA tune May-Jul, test Aug-Oct",
+        "method": "random",
+        "weights": [
+          0.371,
+          0.248,
+          0.036,
+          0.345
+        ],
+        "tuning_mdape": 1.8401525543549562,
+        "tuning_rmse_log": 0.03689699718581438,
+        "test_mdape": 1.709668560437,
+        "test_rmse_log": 0.029222467013326293,
+        "test_mape_normal": 2.206952732337556
+      },
+      {
+        "scenario": "WA tune May-Jul, test Aug-Oct",
+        "method": "gradient",
+        "weights": [
+          0.48,
+          0.432,
+          0.003,
+          0.085
+        ],
+        "tuning_mdape": 1.9046304480192964,
+        "tuning_rmse_log": 0.03296035070801306,
+        "test_mdape": 1.7967743901190765,
+        "test_rmse_log": 0.030785452439169126,
+        "test_mape_normal": 2.3476804470271926
+      },
+      {
+        "scenario": "WA tune May-Jul, test Aug-Oct",
+        "method": "nnls",
+        "weights": [
+          0.464,
+          0.536,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 1.938950284136225,
+        "tuning_rmse_log": 0.03300599527695143,
+        "test_mdape": 1.8470977648973816,
+        "test_rmse_log": 0.031792586183320926,
+        "test_mape_normal": 2.4270448330771455
+      }
+    ],
+    "WB tune May-Aug, test Sep-Oct": [
+      {
+        "scenario": "WB tune May-Aug, test Sep-Oct",
+        "method": "equal4",
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "tuning_mdape": 2.1227341281654564,
+        "tuning_rmse_log": 0.037550288348541704,
+        "test_mdape": 1.3798707567097177,
+        "test_rmse_log": 0.021287846548693718,
+        "test_mape_normal": 1.6449871373727454
+      },
+      {
+        "scenario": "WB tune May-Aug, test Sep-Oct",
+        "method": "blend3_no_rf",
+        "weights": [
+          0.333,
+          0.333,
+          0.333,
+          0.0
+        ],
+        "tuning_mdape": 2.2706372566485453,
+        "tuning_rmse_log": 0.0377388893126481,
+        "test_mdape": 1.402478695589952,
+        "test_rmse_log": 0.02194041548278195,
+        "test_mape_normal": 1.6842454160127613
+      },
+      {
+        "scenario": "WB tune May-Aug, test Sep-Oct",
+        "method": "only_lgbm+sarimax",
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 2.3573902460748326,
+        "tuning_rmse_log": 0.03874407503374621,
+        "test_mdape": 1.5186401750296699,
+        "test_rmse_log": 0.023201512821152966,
+        "test_mape_normal": 1.8110648748324987
+      },
+      {
+        "scenario": "WB tune May-Aug, test Sep-Oct",
+        "method": "only_catboost+ols",
+        "weights": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 2.3542528209634166,
+        "tuning_rmse_log": 0.0390864663654721,
+        "test_mdape": 1.542823862907855,
+        "test_rmse_log": 0.02378642091100386,
+        "test_mape_normal": 1.8328176369238875
+      },
+      {
+        "scenario": "WB tune May-Aug, test Sep-Oct",
+        "method": "only_xgb+ols",
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "tuning_mdape": 2.433604177301072,
+        "tuning_rmse_log": 0.043374625584654214,
+        "test_mdape": 1.5326830877605682,
+        "test_rmse_log": 0.024479830885591795,
+        "test_mape_normal": 1.846689970695549
+      },
+      {
+        "scenario": "WB tune May-Aug, test Sep-Oct",
+        "method": "only_rf",
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "tuning_mdape": 2.564424640407851,
+        "tuning_rmse_log": 0.058535998908342865,
+        "test_mdape": 1.7012789457473416,
+        "test_rmse_log": 0.02690541152992042,
+        "test_mape_normal": 2.0690886154502874
+      },
+      {
+        "scenario": "WB tune May-Aug, test Sep-Oct",
+        "method": "grid",
+        "weights": [
+          0.3,
+          0.2,
+          0.05,
+          0.45
+        ],
+        "tuning_mdape": 2.0652267761148533,
+        "tuning_rmse_log": 0.040039953053748654,
+        "test_mdape": 1.3834589708471872,
+        "test_rmse_log": 0.02132153942655871,
+        "test_mape_normal": 1.647703317186212
+      },
+      {
+        "scenario": "WB tune May-Aug, test Sep-Oct",
+        "method": "random",
+        "weights": [
+          0.297,
+          0.198,
+          0.067,
+          0.438
+        ],
+        "tuning_mdape": 2.063944651941372,
+        "tuning_rmse_log": 0.03984512388578302,
+        "test_mdape": 1.3820686550999555,
+        "test_rmse_log": 0.021297717258044017,
+        "test_mape_normal": 1.6459252657987364
+      },
+      {
+        "scenario": "WB tune May-Aug, test Sep-Oct",
+        "method": "gradient",
+        "weights": [
+          0.452,
+          0.376,
+          0.001,
+          0.17
+        ],
+        "tuning_mdape": 2.1465692806251626,
+        "tuning_rmse_log": 0.03604827667422202,
+        "test_mdape": 1.3679567168865914,
+        "test_rmse_log": 0.020952832610532893,
+        "test_mape_normal": 1.6250117880450246
+      },
+      {
+        "scenario": "WB tune May-Aug, test Sep-Oct",
+        "method": "nnls",
+        "weights": [
+          0.461,
+          0.539,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 2.2566615515653217,
+        "tuning_rmse_log": 0.03654221284746194,
+        "test_mdape": 1.393521853469882,
+        "test_rmse_log": 0.021702010340568217,
+        "test_mape_normal": 1.6761431210935849
+      }
+    ],
+    "WC tune May-Sep, test Oct": [
+      {
+        "scenario": "WC tune May-Sep, test Oct",
+        "method": "equal4",
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "tuning_mdape": 1.9287334696896763,
+        "tuning_rmse_log": 0.0350008395016672,
+        "test_mdape": 1.3734667709560913,
+        "test_rmse_log": 0.02118521965453682,
+        "test_mape_normal": 1.6392658493436356
+      },
+      {
+        "scenario": "WC tune May-Sep, test Oct",
+        "method": "blend3_no_rf",
+        "weights": [
+          0.333,
+          0.333,
+          0.333,
+          0.0
+        ],
+        "tuning_mdape": 2.0675515795630925,
+        "tuning_rmse_log": 0.03535624367415548,
+        "test_mdape": 1.318794690777531,
+        "test_rmse_log": 0.020901057816714273,
+        "test_mape_normal": 1.5970660507404002
+      },
+      {
+        "scenario": "WC tune May-Sep, test Oct",
+        "method": "only_lgbm+sarimax",
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 2.184778386675032,
+        "tuning_rmse_log": 0.036390517457115704,
+        "test_mdape": 1.4050810856028209,
+        "test_rmse_log": 0.02208651959202155,
+        "test_mape_normal": 1.7009597168387416
+      },
+      {
+        "scenario": "WC tune May-Sep, test Oct",
+        "method": "only_catboost+ols",
+        "weights": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "tuning_mdape": 2.1533983397468743,
+        "tuning_rmse_log": 0.036735919006176156,
+        "test_mdape": 1.4837879817719792,
+        "test_rmse_log": 0.02286947228201422,
+        "test_mape_normal": 1.7650132801367777
+      },
+      {
+        "scenario": "WC tune May-Sep, test Oct",
+        "method": "only_xgb+ols",
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "tuning_mdape": 2.2142187449320794,
+        "tuning_rmse_log": 0.040534782310766695,
+        "test_mdape": 1.4800414101348642,
+        "test_rmse_log": 0.023365763115233366,
+        "test_mape_normal": 1.7740791532514515
+      },
+      {
+        "scenario": "WC tune May-Sep, test Oct",
+        "method": "only_rf",
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "tuning_mdape": 2.2546623036132534,
+        "tuning_rmse_log": 0.05359736589402166,
+        "test_mdape": 1.9658580698801642,
+        "test_rmse_log": 0.0294530084117431,
+        "test_mape_normal": 2.313275785207149
+      },
+      {
+        "scenario": "WC tune May-Sep, test Oct",
+        "method": "grid",
+        "weights": [
+          0.35,
+          0.2,
+          0.0,
+          0.45
+        ],
+        "tuning_mdape": 1.8634558731400899,
+        "tuning_rmse_log": 0.03695033338173106,
+        "test_mdape": 1.4278661882281884,
+        "test_rmse_log": 0.02184615959996976,
+        "test_mape_normal": 1.6914317979632532
+      },
+      {
+        "scenario": "WC tune May-Sep, test Oct",
+        "method": "random",
+        "weights": [
+          0.338,
+          0.149,
+          0.036,
+          0.477
+        ],
+        "tuning_mdape": 1.8665520769954134,
+        "tuning_rmse_log": 0.037656326966942114,
+        "test_mdape": 1.439785896090025,
+        "test_rmse_log": 0.02208343880464058,
+        "test_mape_normal": 1.7099621482669523
+      },
+      {
+        "scenario": "WC tune May-Sep, test Oct",
+        "method": "gradient",
+        "weights": [
+          0.446,
+          0.366,
+          0.001,
+          0.187
+        ],
+        "tuning_mdape": 1.950855644893839,
+        "tuning_rmse_log": 0.03375804927277598,
+        "test_mdape": 1.326691179379718,
+        "test_rmse_log": 0.020532665248065088,
+        "test_mape_normal": 1.5833411297144422
+      },
+      {
+        "scenario": "WC tune May-Sep, test Oct",
+        "method": "nnls",
+        "weights": [
+          0.519,
+          0.463,
+          0.0,
+          0.017
+        ],
+        "tuning_mdape": 2.0524291739727407,
+        "tuning_rmse_log": 0.03411626338103225,
+        "test_mdape": 1.3054791765932325,
+        "test_rmse_log": 0.020573275499028557,
+        "test_mape_normal": 1.5757287033074252
+      }
+    ]
+  },
+  "decision_rule_verdicts": {
+    "grid": {
+      "gaps_vs_equal": [
+        -0.054,
+        0.004,
+        0.054
+      ],
+      "mean_gap": 0.001,
+      "verdict": "keep equal weights"
+    },
+    "random": {
+      "gaps_vs_equal": [
+        -0.043,
+        0.002,
+        0.066
+      ],
+      "mean_gap": 0.009,
+      "verdict": "keep equal weights"
+    },
+    "gradient": {
+      "gaps_vs_equal": [
+        0.044,
+        -0.012,
+        -0.047
+      ],
+      "mean_gap": -0.005,
+      "verdict": "keep equal weights"
+    },
+    "nnls": {
+      "gaps_vs_equal": [
+        0.095,
+        0.014,
+        -0.068
+      ],
+      "mean_gap": 0.013,
+      "verdict": "keep equal weights"
+    }
+  },
+  "weights_fitted_on_all_walk_forward_folds": {
+    "grid": [
+      0.45,
+      0.15,
+      0.0,
+      0.4
+    ],
+    "random": [
+      0.435,
+      0.142,
+      0.037,
+      0.385
+    ],
+    "gradient": [
+      0.46,
+      0.357,
+      0.002,
+      0.181
+    ],
+    "nnls": [
+      0.549,
+      0.421,
+      0.0,
+      0.031
+    ]
+  },
+  "gradient_loss_history": {
+    "WA tune May-Jul, test Aug-Oct": [
+      0.000367,
+      0.000342,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341,
+      0.000341
+    ],
+    "WB tune May-Aug, test Sep-Oct": [
+      0.000419,
+      0.000406,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405,
+      0.000405
+    ],
+    "WC tune May-Sep, test Oct": [
+      0.000372,
+      0.000362,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361,
+      0.000361
+    ]
+  }
+}
