@@ -100,7 +100,7 @@ validation/                 every experiment (run as  python -m validation.<name
     member_disagreement.py  how the four models differ on Nov-Dec and the December lane
 
 reporting/make_report.py    builds reports/freight_rate_report.pdf from the result files
-reports/                    all results: *.md tables, *.json, charts, experiment_log.csv, the PDF report
+reports/                    results: *.md tables, *.json inputs, experiment_log.csv, the PDF report
 data/                       Spotter's four data files (the raw CSVs are not committed)
 ```
 

@@ -16,11 +16,20 @@ scorer_results/
 # Cached model predictions (big, re-created by weight_tuning.py --refit)
 reports/cache_oof_predictions.csv.gz
 
-# Backup of the predictions made before the all-SARIMAX switch (local only)
-reports/backup_before_all_sarimax/
 reports/freight_rate_report_new.pdf
 docs/loom_script.md
 CLAUDE.md
 
 # Spotter assessment brief (keep local, do not publish)
 docs/freight-rate-ml-assessment-1.pdf
+
+# Extra outputs of the experiment scripts (re-created when the scripts are run)
+reports/benchmark_scenarios.png
+reports/error_by_month.png
+reports/exp_holdout_train_length.png
+reports/exp_window_length.png
+reports/model_comparison.png
+reports/model_comparison_all.png
+reports/weight_tuning.png
+reports/weight_tuning.json
+reports/benchmark_scenarios.csv
