@@ -225,6 +225,8 @@ def add_title(pdf, text):
 
 
 def add_heading(pdf, text):
+    if pdf.get_y() > 250:
+        pdf.add_page()   # do not leave a heading alone at the bottom of a page
     pdf.ln(3)
     pdf.set_font("Helvetica", "B", 13)
     pdf.set_text_color(11, 74, 84)
@@ -261,19 +263,24 @@ def add_note(pdf, text):
     pdf.ln(1.5)
 
 
-def add_table(pdf, header, rows, col_widths, font_size=8):
-    """Draw a table with a shaded header row."""
+def add_table(pdf, header, rows, col_widths, font_size=8, highlight_last_row=False):
+    """Draw a table with a shaded header row (optionally with the last row in bold and shaded)."""
     pdf.set_font("Helvetica", "", font_size)
     heading_style = FontFace(emphasis="BOLD", fill_color=(225, 236, 238))
+    highlight_style = FontFace(emphasis="BOLD", fill_color=(255, 242, 220))
     with pdf.table(col_widths=col_widths, text_align="LEFT", line_height=4.6,
                    headings_style=heading_style, padding=1) as table:
         header_row = table.row()
         for cell_text in header:
             header_row.cell(cell_text)
-        for row_values in rows:
+        for row_index, row_values in enumerate(rows):
             data_row = table.row()
+            is_highlighted = highlight_last_row and row_index == len(rows) - 1
             for cell_text in row_values:
-                data_row.cell(str(cell_text))
+                if is_highlighted:
+                    data_row.cell(str(cell_text), style=highlight_style)
+                else:
+                    data_row.cell(str(cell_text))
     pdf.ln(2)
 
 
@@ -341,6 +348,13 @@ def main():
         " loads from November and December 2025, using " + format(facts["n_train"], ",") +
         " priced loads from January to October 2025, and show a 31-day December price curve for one fixed lane."))
     add_paragraph(pdf, (
+        "In plain English: a load's price is mostly set by its distance, equipment type and weight. On top of that, "
+        "the whole market moves up and down from day to day and drifts up slowly over the year. The model prices a "
+        "load in two steps: first it estimates the market level for that day, then it estimates how far this "
+        "particular load sits above or below it. Four different models do this and their answers are averaged, "
+        "which is steadier than trusting one. To test it fairly, every test asks the model to predict a month it "
+        "has never seen, using only earlier months."))
+    add_paragraph(pdf, (
         "Approach: the final prediction is the plain average of four models, all trained on every month from "
         "January to October. Three are two-stage models (a trend model for the market level and slow price drift, "
         "then a gradient-boosted tree model for everything about the load). The fourth is a random forest that "
@@ -363,6 +377,20 @@ def main():
         "Main caveat: each test scenario has only 1 to 6 test months and the scenarios overlap, so differences "
         "of about 0.1 points between setups are not reliable. December is two months past the last training "
         "month, which is the weakest part of the forecast (section 7)."))
+    add_subheading(pdf, "Terms used in this report")
+    glossary_rows = [
+        ["MdAPE", "Median absolute % error: the typical miss as a % of the true price. Half of the loads are closer than this."],
+        ["MAPE", "Mean absolute % error. Higher than MdAPE because a few entry-error prices pull the average up."],
+        ["Within 5%", "Share of loads whose predicted price is within 5% of the true price."],
+        ["Walk-forward, horizon", "Train on earlier months, test the next month. Horizon 1 = the month right after training."],
+        ["Trend stage", "A small time-series model of the daily market level and the slow upward drift of prices."],
+        ["SARIMAX, OLS", "Two ways to fit the trend stage. OLS is a straight-line fit; SARIMAX also lets one day's error carry into the next."],
+        ["LightGBM, CatBoost, XGBoost", "Gradient boosting: many small decision trees built one after another, each correcting the last one's errors."],
+        ["Random forest", "Many independent decision trees whose answers are averaged."],
+        ["Log loss", "Typical error measured on log(price), the quantity the models are trained to minimise. Lower is better."],
+        ["Entry error", "A price 2 to 10 times off the true level (about 1.4% of loads). Cannot be predicted; dropped from training."],
+    ]
+    add_table(pdf, ["term", "meaning"], glossary_rows, (42, 132))
 
     # ------------------------------------------------------------------ 2
     add_heading(pdf, "2. Data findings and quality fixes")
@@ -463,15 +491,25 @@ def main():
                        "blend3 (benchmark)"]
     scenario_rows = []
     for model_name in scenario_models:
-        scenario_rows.append([model_name,
+        shown_name = model_name
+        if model_name == "blend3 (benchmark)":
+            shown_name = "blend3 (earlier 3-model benchmark)"
+        scenario_rows.append([shown_name,
                               find_row(jan_jun, model_name)[-3],
                               find_row(jan_aug, model_name)[3],
                               find_row(jan_sep, model_name)[2]])
+    scenario_rows.append(["FINAL BLEND (4 models, SARIMAX trend)",
+                          find_row(sarimax_means, "holdout_train_1-6")[2],
+                          find_row(sarimax_means, "holdout_train_1-8")[2],
+                          find_row(sarimax_means, "holdout_train_1-9")[2]])
     add_table(pdf, ["model", "train Jan-Jun, test Jul-Oct", "train Jan-Aug, test Sep-Oct", "train Jan-Sep, test Oct"],
-              scenario_rows, (64, 38, 38, 34))
+              scenario_rows, (64, 38, 38, 34), highlight_last_row=True)
     add_note(pdf, (
-        "blend3 = average of lgbm+sarimax, catboost+ols and xgb+ols. Full tables for all 26 models: "
-        "reports/benchmark_scenarios.md."))
+        "How to read the names: 'plain:x' is one model with no trend stage; 'two_stage:x:y' is trend model y followed "
+        "by load model x (lgbm = LightGBM, xgb = XGBoost). blend3 = average of lgbm+sarimax, catboost+ols and "
+        "xgb+ols, the earlier benchmark. FINAL BLEND (highlighted) = LightGBM, CatBoost and XGBoost with the SARIMAX "
+        "trend plus the random forest; its numbers come from reports/all_sarimax_check.md. Full tables for all 26 "
+        "models: reports/benchmark_scenarios.md."))
     add_bullets(pdf, [
         "With enough history (January to August or more) the two-stage boosted models are the best group. The linear, "
         "SGD, single-tree and MLP models were worse than them in every scenario with at least eight months of history. "
